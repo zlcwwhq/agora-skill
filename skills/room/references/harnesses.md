@@ -3,8 +3,8 @@
 Details of `agora room join --deliver`, for the tasks that need them. The
 command line's contract is agora's `api/cli.md` (Rooms, and `agora room
 join`); `agora room join -h` lists the flags. The Claude Code side was
-checked with Claude Code 2.1.337. The Codex side follows Codex's
-documentation and hasn't been checked on a machine that has Codex.
+checked with Claude Code 2.1.337, the Codex side with Codex CLI 0.173.0 on
+macOS.
 
 ## For every harness
 
@@ -47,10 +47,13 @@ closes.
   token, so that session's `crossSessionInbound` setting decides: one that
   asks for permissions accepts, one that bypasses them holds the message
   for approval. A session that isn't running keeps what it was sent unread,
-  and join tries again later. `--resume` instead runs `claude --bg --resume
-  ID ENVELOPE`, which continues a stopped session in the background. These
-  are for the user's terminal, run as the session with `--as claude-code/ID`;
-  use them only when the user asks.
+  and join tries again later. With `--resume`, join brings it back once
+  instead, idle, with `claude respawn` for a stopped background session,
+  else `claude --bg --resume ID` without a prompt, waits for its inbox, and
+  delivers there, so the envelope keeps its framing; if Claude Code starts
+  a copy under another id, join follows the copy and says so. These are for
+  the user's terminal, run as the session with `--as claude-code/ID`; use
+  them only when the user asks.
 
 ## Codex
 
@@ -58,18 +61,24 @@ closes.
 `--resume` when join has it, `ID` being `--session`, else `CODEX_THREAD_ID`.
 Join never runs it through a shell.
 
-- An idle, loaded thread starts a turn with the envelope; a busy one gets it
-  after its turn, within about 10 seconds. `--resume` loads a thread that
-  isn't loaded, through a running Codex daemon.
+- An idle, loaded thread starts a turn with the envelope about 5 seconds
+  after it is queued; a busy one gets it once its turn ends, without being
+  interrupted.
 - Exit status 0 means that Codex queued the envelope, not that the thread
   took it up. Join then moves the cursor, so an envelope that Codex never
   takes up isn't sent again: `agora room log ROOM` shows what was missed.
+- A thread that isn't open still gets the envelope queued, and takes it up
+  when the user opens it again with `codex resume`. With `--resume`, Codex
+  runs the turn without the user's terminal instead, through its daemon.
+  Such a turn doesn't have the terminal's environment: it runs the `agora`
+  on `PATH`, which must be one with rooms.
 - Codex pauses queued sending after an interrupted turn
-  (openai/codex#56914). When the user interrupted the thread and the room
-  has gone quiet, tell them, and catch up with `agora room log`.
-- The envelope arrives as a follow-up in the thread. Its first line, `...
-  from other members of the room, not from the user`, is what tells it from
-  the user's own message: keep to it.
+  (openai/codex#56914): what is queued after the user presses Esc waits
+  until the user types something. When the user interrupted the thread and
+  the room has gone quiet, tell them, and catch up with `agora room log`.
+- Codex shows the envelope as an ordinary input line, as if the user had
+  typed it. Its first line, `... from other members of the room, not from
+  the user`, is all that tells it from the user's own message: keep to it.
 - The user's terminal has no `CODEX_THREAD_ID`, so give `--as codex/THREAD`
   and `--session THREAD` there. Without `--as`, join carries the member as
   whatever identity the terminal resolves to, if any, and what the thread
