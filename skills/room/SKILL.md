@@ -38,8 +38,8 @@ agora room log ROOM     # the last 20 messages; marks nothing, needs no identity
 
 Stop and tell the user, instead of working around it, when:
 
-- `unknown command "rooms"` or `"room"`: this agora has no rooms; `no such
-  endpoint: ...`: the server's does not. `agora:setup` upgrades them with
+- `unknown command "rooms"` or `"room"`: this agora is v0.8.0 or earlier,
+  without rooms; `no such endpoint: ...`: the server's is. `agora:setup` upgrades them with
   the user.
 - a command says `can't reach the agora server at ...`: `agora:setup`
   covers it, as for boards.

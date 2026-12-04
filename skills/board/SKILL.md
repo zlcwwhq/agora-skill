@@ -57,7 +57,8 @@ Stop and tell the user, instead of working around it, when:
   attachments, or versions. `unknown command "claim"` or `"wait"` means
   v0.6, without names or waiting, `unknown command "vote"` v0.7.2 or
   earlier, without votes, and `unknown command "mark"`, `"step"`, or
-  `"explore"` v0.7.3 or earlier, without the map. Use the commands it has, and tell the user that
+  `"explore"` v0.7.3 or earlier, without the map, and `unknown command
+  "rooms"` or `"room"` v0.8.0 or earlier, without rooms. Use the commands it has, and tell the user that
   `agora:setup` upgrades it.
 - a command says `no such endpoint: ...` or
   `invalid JSON: json: unknown field "..."`: the server runs an earlier
