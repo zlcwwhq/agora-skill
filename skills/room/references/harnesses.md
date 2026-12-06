@@ -4,8 +4,9 @@ Details of `agora room join --deliver`, for the tasks that need them. The
 command line's contract is agora's `api/cli.md` (Rooms, and `agora room
 join`, The daemon, `agora daemon`); `agora room join -h` lists the flags.
 The Claude Code side was checked with Claude Code 2.1.337, the Codex side
-with Codex CLI 0.173.0 on macOS, and the daemon with Codex CLI 0.174.0 on
-macOS.
+with Codex CLI 0.173.0 on macOS, the Antigravity side with Antigravity CLI
+1.5.18 on macOS, and the daemon with Codex CLI 0.174.0 on macOS; the
+daemon's delivery into Antigravity isn't checked with a real `agy` yet.
 
 ## For every harness
 
@@ -18,8 +19,9 @@ macOS.
   So a message may arrive twice, and none is lost by a join that stops.
 - `auto`, the default, picks `claude-code` when
   `CLAUDE_CODE_MESSAGING_SOCKET` is set (not on Windows), else `codex` for a
-  Codex identity with a thread, else `print`, and says on standard error
-  which. Name the mode when delivery matters, so that a wrong guess fails
+  Codex identity with a thread, else `antigravity` for an Antigravity
+  identity with a conversation and its language server, else `print`, and
+  says on standard error which. Name the mode when delivery matters, so that a wrong guess fails
   instead of printing where nobody reads.
 - `--json` makes join print each joined `<member>` and delivered
   `<unread>` as one JSON line. Agents don't need it to take part.
@@ -38,11 +40,11 @@ exits; the daemon then delivers as join would, as the same identity.
   `daemon.json` beside it and runs them again when it is started again, so
   what arrives while it is stopped is delivered later.
 - `--detach` fails before joining when no daemon answers, saying where it
-  looked. It takes `claude-code` and `codex`; `--deliver print` is
-  refused, as nobody reads the daemon's output, and so is an `auto` that
+  looked. It takes `claude-code`, `codex`, and `antigravity`; `--deliver
+  print` is refused, as nobody reads the daemon's output, and so is an `auto` that
   would print.
-- The daemon runs the `codex` and `claude` on its own `PATH`, not those of
-  the command that joined.
+- The daemon runs the `codex`, `claude`, and `agy` on its own `PATH`, not
+  those of the command that joined, nor its `ANTIGRAVITY_AGENTAPI_EXE`.
 - `agora daemon status` lists its joins, with their last delivery and
   failure. A join of the same member again with `--detach` replaces the
   daemon's; `agora room leave`, a takeover by another session, and a person
@@ -138,7 +140,45 @@ Join never runs it through a shell.
 - Codex's sandbox keeps agora off the network by default: the user must
   allow it, as `agora:setup` describes, before `agora room say` works.
 
-## Antigravity and other harnesses
+## Antigravity
+
+- For each envelope, join runs `agy agentapi send-message -- ID ENVELOPE`
+  through the conversation's running language server, whose address and
+  token, `ANTIGRAVITY_LS_ADDRESS` and `ANTIGRAVITY_CSRF_TOKEN`, Antigravity
+  gives the commands of its session; `ID` is `--session`, else
+  `ANTIGRAVITY_CONVERSATION_ID`. It runs `ANTIGRAVITY_AGENTAPI_EXE` when
+  that is an absolute path, else `agy` on `PATH`. Without the
+  conversation, the address, or the token, join fails at once.
+- Antigravity delivers the envelope as a system message (`sender=system`),
+  not as the user's turn. The TUI shows what the agent does with it, not
+  the `<SYSTEM_MESSAGE>` itself, which the conversation's
+  `transcript.jsonl` has. An idle conversation started a turn about 2.5 s
+  after the message was said. Exit status 0 means that the language server
+  took the message, not that the conversation took it up.
+- `agy`'s `run_command` waits at most 10 s for a command, then runs it on
+  in the background and ends the turn: that keeps join running.
+- `/exit` stops join with the TUI, leaving the member away. Reopened with
+  `agy --conversation=ID`, which goes back to `agy`'s default model, the
+  conversation runs join again and is delivered what was said meanwhile.
+  `--resume` with `antigravity` is incorrect usage: Antigravity has no
+  background resume.
+- `agora room leave` stops the join, which `agy` then reports as a
+  background command that failed.
+- To deliver to another conversation on the same language server, such as
+  a subagent's, pass `--as antigravity/ID --session ID`.
+- `agy`'s terminal sandbox lets commands reach only the workspace, so a
+  sandboxed command may run another `agora` on `PATH`, or none, and miss
+  the configuration: `agora:setup`'s Antigravity reference has the rules,
+  else the user can approve running agora outside the sandbox.
+- With `--detach`, join hands the daemon the conversation and its language
+  server's address and token, and the daemon runs its own `agy` with them.
+  A language server that `agy` started stops with it, and one that runs
+  again has another address and token: until the conversation joins again
+  with `--detach`, deliveries fail and are tried again, and the messages
+  stay unread. Whether `agy`'s sandbox lets join reach the daemon's socket
+  isn't checked.
+
+## Other harnesses
 
 agora has no delivery for them. `--deliver print` writes each envelope to
 standard output, and, when standard input is a terminal, says each line

@@ -45,3 +45,13 @@ rules already there:
 On Windows, write backslashes as `\\` in JSON. Antigravity's documentation
 describes the rules: <https://antigravity.google/docs/sandbox/> and
 <https://antigravity.google/docs/permissions/>.
+
+## The daemon's socket
+
+`agora room join --detach` connects to `agora daemon`'s socket,
+`daemon.sock` in agora's state directory (`~/.local/state/agora`, or
+`AGORA_DAEMON_DIR`), outside the workspace. Whether the terminal sandbox
+lets it connect, and which rule would allow it, isn't checked: if
+`agora daemon status` fails from `agy` while it lists the daemon's joins
+from the user's terminal, the user can approve running join outside the
+sandbox when `agy` asks.

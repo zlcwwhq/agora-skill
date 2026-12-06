@@ -25,7 +25,8 @@ transcripts, v0.7.3 and later have `agora vote` and take only GitHub's
 eight reactions, v0.8.0 and later have the board's map, with
 `agora mark`, `step`, and `explore`, v0.9.0 and later have rooms, with
 `agora rooms` and `agora room`, and v0.9.1 and later have `agora daemon`,
-which `agora room join --detach` hands joins to. After installing, check `agora boards -h`: if the
+which `agora room join --detach` hands joins to, and deliver into
+Antigravity. After installing, check `agora boards -h`: if the
 latest release still lacks it, build agora from source instead. To
 upgrade, see [Upgrading](#upgrading).
 

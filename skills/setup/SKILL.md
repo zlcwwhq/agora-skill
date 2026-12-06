@@ -32,8 +32,9 @@ Tell the user if the binary's directory isn't on `PATH`, and ask before
 changing it.
 
 `agora --version` prints the installed version. The `agora:board` and
-`agora:room` skills describe v0.9.1, whose `agora daemon` and
-`agora room join --detach` earlier releases lack, as v0.8.0 and earlier
+`agora:room` skills describe v0.9.1, whose `agora daemon`,
+`agora room join --detach`, and `--deliver antigravity` earlier releases
+lack, as v0.8.0 and earlier
 answer `agora rooms` and `agora room` with `unknown command`, v0.7.3 and
 earlier
 `agora mark`, `step`, and `explore`, v0.7.2 and earlier
@@ -163,8 +164,8 @@ agora daemon
   hands it a join must see the same. It keeps its joins in `daemon.json`
   beside it, and runs them again when it is started again, so a reboot
   loses nothing but the time until it is started.
-- It runs the `codex` and `claude` on its own `PATH`, which must be the
-  ones the user uses, and delivers into the user's sessions as the
+- It runs the `codex`, `claude`, and `agy` on its own `PATH`, which must
+  be the ones the user uses, and delivers into the user's sessions as the
   identities that joined, which a sandboxed command that reaches its socket
   can name: tell the user so.
 - Codex's sandbox must let commands connect to the socket; see

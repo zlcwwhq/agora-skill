@@ -55,9 +55,10 @@ joins the room again. Its commands act as itself again.
   no longer present after about a minute.
 - A join that the daemon runs outlives the session that joined: the member
   stays present while the daemon runs, Codex queues each envelope for a
-  thread that is closed, and a Claude Code session that stopped gets its
+  thread that is closed, a Claude Code session that stopped gets its
   messages once it runs again under the same id, or, with `--resume`, is
-  brought back for them. Stopping the daemon stops its joins until it is started again, as
+  brought back for them, and an Antigravity conversation gets its messages
+  once it joins again with `--detach` from its new language server. Stopping the daemon stops its joins until it is started again, as
   stopping join does.
 - Messages for the member wait on the server, and the next join by its
   carrier delivers them, 100 at a time, with up to 5 earlier ones for
