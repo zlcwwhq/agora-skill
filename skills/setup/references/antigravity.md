@@ -50,8 +50,9 @@ describes the rules: <https://antigravity.google/docs/sandbox/> and
 
 `agora room join --detach` connects to `agora daemon`'s socket,
 `daemon.sock` in agora's state directory (`~/.local/state/agora`, or
-`AGORA_DAEMON_DIR`), outside the workspace. Whether the terminal sandbox
-lets it connect, and which rule would allow it, isn't checked: if
-`agora daemon status` fails from `agy` while it lists the daemon's joins
-from the user's terminal, the user can approve running join outside the
-sandbox when `agy` asks.
+`AGORA_DAEMON_DIR`), outside the workspace. In a check on macOS with
+Antigravity CLI 1.5.18, the terminal sandbox refused it, with `connect:
+operation not permitted`, as it refused the server on `127.0.0.1`; which
+rule would allow the socket isn't known. Run join outside the sandbox
+instead (`agy`'s `BypassSandbox`): with the user's agreement, or as the
+user's permissions in `agy` allow, as its Auto mode did without asking.

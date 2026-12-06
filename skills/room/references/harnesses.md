@@ -5,8 +5,8 @@ command line's contract is agora's `api/cli.md` (Rooms, and `agora room
 join`, The daemon, `agora daemon`); `agora room join -h` lists the flags.
 The Claude Code side was checked with Claude Code 2.1.337, the Codex side
 with Codex CLI 0.173.0 on macOS, the Antigravity side with Antigravity CLI
-1.5.18 on macOS, and the daemon with Codex CLI 0.174.0 on macOS; the
-daemon's delivery into Antigravity isn't checked with a real `agy` yet.
+1.5.18 on macOS, and the daemon with Codex CLI 0.174.0 and Antigravity CLI
+1.5.18 on macOS.
 
 ## For every harness
 
@@ -166,17 +166,23 @@ Join never runs it through a shell.
   background command that failed.
 - To deliver to another conversation on the same language server, such as
   a subagent's, pass `--as antigravity/ID --session ID`.
-- `agy`'s terminal sandbox lets commands reach only the workspace, so a
-  sandboxed command may run another `agora` on `PATH`, or none, and miss
-  the configuration: `agora:setup`'s Antigravity reference has the rules,
-  else the user can approve running agora outside the sandbox.
+- `agy`'s default terminal sandbox lets commands reach only the
+  workspace, so a sandboxed command may run another `agora` on `PATH`, or
+  none, and miss the configuration; in a check on macOS, it refused agora
+  both the server on `127.0.0.1` and the daemon's socket, with `connect:
+  operation not permitted`. `agora:setup`'s Antigravity reference has the
+  rules; else agora runs outside the sandbox (`agy`'s `BypassSandbox`),
+  which `agy`'s Auto mode approved without asking, taking 10 to 18 s for
+  each command.
 - With `--detach`, join hands the daemon the conversation and its language
   server's address and token, and the daemon runs its own `agy` with them.
   A language server that `agy` started stops with it, and one that runs
   again has another address and token: until the conversation joins again
   with `--detach`, deliveries fail and are tried again, and the messages
-  stay unread. Whether `agy`'s sandbox lets join reach the daemon's socket
-  isn't checked.
+  stay unread: the daemon says `rpc error: code = Unavailable … dial tcp
+  [::1]:PORT: connect: connection refused` for each try, after a pause
+  that grows to a minute. Joining again with `--detach` from the reopened
+  conversation replaces the join, which delivers what waited at once.
 
 ## Other harnesses
 
