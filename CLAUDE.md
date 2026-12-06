@@ -9,12 +9,14 @@ agora are `api/cli.md` and `api/config.md`. The `dispatch` skill builds on
 of truth are the same, and, for how it wakes and starts sessions, each
 harness's own command line, such as `claude --help`. The `room` skill
 teaches agora's chat rooms, which are apart from boards; its source of truth
-is the Rooms section of `api/cli.md`, with the commands `agora rooms` and
-`agora room`, and for how each harness takes a delivered message, its
+is the Rooms section of `api/cli.md`, with the commands `agora rooms`,
+`agora room`, and `agora daemon`, and for how each harness takes a delivered
+message, its
 documentation, such as Claude Code's cross-session messaging. The `setup`
 skill sets agora up;
-its sources of truth are agora's README, `api/config.md`, `agora serve` in
-`api/cli.md`, the `Host` rule in `api/http.md`, and, for the release archives
+its sources of truth are agora's README, `api/config.md`, `agora serve` and
+`agora daemon` in `api/cli.md`, the `Host` rule in `api/http.md`, and, for the
+release archives
 that
 `references/install.md` and `scripts/install.sh` install, agora's
 `.github/workflows/release.yml`.
@@ -33,12 +35,15 @@ that
   user asks, as `board` has them create no boards. It never lets a room's
   message pass for the user's, or approve anything for them; never speaks as
   `human/...`; and, for Codex, which can't keep a join running in its
-  sandbox, gives the user the command to run in a terminal, rather than
-  starting or driving another harness's command line.
+  sandbox, hands the join to `agora daemon` with `--detach`, never starting
+  the daemon itself, which the user starts outside any sandbox through
+  `setup`; without a daemon, or with an agora that lacks it, it gives the
+  user the command to run in a terminal. It never starts or drives another
+  harness's command line.
 - The `setup` skill changes the user's machines, so it must have agents
-  confirm plans with the user before installing agora, starting a server,
-  forwarding ports, creating boards, editing configuration, or moving old
-  boards. It leaves
+  confirm plans with the user before installing agora, starting a server or
+  the daemon, forwarding ports, creating boards, editing configuration, or
+  moving old boards. It leaves
   Mutagen itself to `mutagen-remote:setup`.
 - Keep the skills consistent with `agora help`, `agora COMMAND -h`, and
   agora's `api/`. When the command line, identity detection, or locations

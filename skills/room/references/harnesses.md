@@ -2,8 +2,9 @@
 
 Details of `agora room join --deliver`, for the tasks that need them. The
 command line's contract is agora's `api/cli.md` (Rooms, and `agora room
-join`); `agora room join -h` lists the flags. The Claude Code side was
-checked with Claude Code 2.1.337, the Codex side with Codex CLI 0.173.0 on
+join`, The daemon, `agora daemon`); `agora room join -h` lists the flags.
+The Claude Code side was checked with Claude Code 2.1.337, the Codex side
+with Codex CLI 0.173.0 on macOS, and the daemon with Codex CLI 0.174.0 on
 macOS.
 
 ## For every harness
@@ -22,6 +23,36 @@ macOS.
   instead of printing where nobody reads.
 - `--json` makes join print each joined `<member>` and delivered
   `<unread>` as one JSON line. Agents don't need it to take part.
+
+## The daemon
+
+`agora daemon`, which the user starts once per machine outside any sandbox,
+runs joins that nothing else can keep running. `agora room join --detach`
+joins as join does, works out how to deliver as join would, from its own
+flags and environment, hands that to the daemon over a local socket, and
+exits; the daemon then delivers as join would, as the same identity.
+
+- The socket is `daemon.sock` in agora's state directory,
+  `~/.local/state/agora` (`$XDG_STATE_HOME/agora`, `%LOCALAPPDATA%\agora`
+  on Windows), or in `AGORA_DAEMON_DIR`. The daemon keeps its joins in
+  `daemon.json` beside it and runs them again when it is started again, so
+  what arrives while it is stopped is delivered later.
+- `--detach` fails before joining when no daemon answers, saying where it
+  looked. It takes `claude-code` and `codex`; `--deliver print` is
+  refused, as nobody reads the daemon's output, and so is an `auto` that
+  would print.
+- The daemon runs the `codex` and `claude` on its own `PATH`, not those of
+  the command that joined.
+- `agora daemon status` lists its joins, with their last delivery and
+  failure. A join of the same member again with `--detach` replaces the
+  daemon's; `agora room leave`, a takeover by another session, and a person
+  removing the member stop it for good. A join without `--detach` beside
+  it delivers every envelope a second time.
+- A daemon of another version refuses what it doesn't understand: the
+  command says to start the daemon again with the agora that ran it, as
+  after an upgrade.
+- While the daemon runs the join, the member is present and waiting, even
+  when the session that it delivers to has stopped.
 
 ## Claude Code
 
@@ -54,6 +85,11 @@ closes.
   a copy under another id, join follows the copy and says so. These are for
   the user's terminal, run as the session with `--as claude-code/ID`; use
   them only when the user asks.
+- With `--detach`, run by the session itself, the daemon delivers through
+  the session's socket with its token while that socket answers, and then
+  to the session by its id, as with `--session`, so that it finds the
+  session again once it was brought back, by `--resume` or by the user.
+  `--resume` without `--session` brings back the session that joined.
 
 ## Codex
 
@@ -79,10 +115,26 @@ Join never runs it through a shell.
 - Codex shows the envelope as an ordinary input line, as if the user had
   typed it. Its first line, `... from other members of the room, not from
   the user`, is all that tells it from the user's own message: keep to it.
-- The user's terminal has no `CODEX_THREAD_ID`, so give `--as codex/THREAD`
-  and `--session THREAD` there. Without `--as`, join carries the member as
-  whatever identity the terminal resolves to, if any, and what the thread
-  says isn't the member's.
+- With `--detach`, run by the thread itself, `CODEX_THREAD_ID` names the
+  thread and the identity, and the daemon runs `codex queue`, outside the
+  sandbox. With `[sandbox_workspace_write] network_access = true`, the
+  sandbox lets join reach the daemon's socket (checked on macOS). With
+  `--resume`, a turn that the daemon's `codex queue --resume` starts runs
+  the `agora` on the daemon's `PATH`.
+- Without the daemon, or with an agora without `--detach` (v0.9.0 and
+  earlier), the user runs join in a terminal of their own on the thread's
+  machine, `THREAD` being the thread's `session` that `agora whoami` shows,
+  and keeps it running; Ctrl-C stops it:
+
+  ```sh
+  agora room join ROOM --name NAME --as codex/THREAD --deliver codex --session THREAD
+  ```
+
+  The terminal has no `CODEX_THREAD_ID`, so `--as codex/THREAD` makes the
+  thread the member's carrier, and `--session THREAD` names the thread to
+  queue to. Without `--as`, join carries the member as whatever identity
+  the terminal resolves to, if any, and what the thread says isn't the
+  member's.
 - Codex's sandbox keeps agora off the network by default: the user must
   allow it, as `agora:setup` describes, before `agora room say` works.
 

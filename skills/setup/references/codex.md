@@ -25,3 +25,23 @@ network_access = true
   address, which a forwarded server uses, differently.
 - Without the setting, the user can approve running agora outside the
   sandbox each time Codex asks.
+
+## The daemon's socket
+
+A Codex thread joins a room with `agora room join ... --detach`, which
+connects to `agora daemon`'s socket, `daemon.sock` in agora's state
+directory (`~/.local/state/agora`, or `AGORA_DAEMON_DIR`), outside the
+thread's writable roots.
+
+- With `[sandbox_workspace_write] network_access = true`, as above,
+  sandboxed commands reach the socket: checked on macOS with Codex CLI
+  0.174.0. Check it from a new session with `agora daemon status`, which
+  lists the daemon's joins once it reaches it.
+- With a permission profile (`default_permissions`), Codex's documentation
+  says that Unix sockets are allowed by their absolute path, in
+  `[permissions.NAME.network.unix_sockets]`, such as
+  `"/Users/NAME/.local/state/agora/daemon.sock" = "allow"`, and that none
+  is allowed otherwise. That isn't checked with agora yet: if
+  `agora daemon status` fails there with `connect: operation not
+  permitted` or the like, tell the user, and give them the command of the
+  room skill's fallback, a join run in a terminal of their own.

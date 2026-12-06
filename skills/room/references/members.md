@@ -38,11 +38,14 @@ joins the room again. Its commands act as itself again.
 - Take a member over only when the user says to replace its carrier: join
   again with the same name from the new session.
 - After `/clear`, Claude Code's session has a new id in the same process,
-  and the old id carried the member. Join again as a background command with
-  the same name: it takes the member over, with its cursor, and the old join,
-  if it still runs, learns so and stops.
+  and the old id carried the member. Join again as you joined, as a
+  background command or with `--detach`, with the same name: it takes the
+  member over, with its cursor, and the old join, if it still runs, learns
+  so and stops; with `--detach`, the daemon's join is replaced.
 - When the identity that carries the member leaves the room, its join stops
-  too, with status 1.
+  too, with status 1. A join that the daemon runs stops for good in each of
+  these cases, and the daemon removes it from its file and says why on its
+  own output; `agora daemon status` no longer lists it.
 
 ## When a session stops
 
@@ -50,6 +53,12 @@ joins the room again. Its commands act as itself again.
   leaves the member in the room, with its cursor, as does a join that dies
   with its session: only `agora room leave` removes a member. The member is
   no longer present after about a minute.
+- A join that the daemon runs outlives the session that joined: the member
+  stays present while the daemon runs, Codex queues each envelope for a
+  thread that is closed, and a Claude Code session that stopped gets its
+  messages once it runs again under the same id, or, with `--resume`, is
+  brought back for them. Stopping the daemon stops its joins until it is started again, as
+  stopping join does.
 - Messages for the member wait on the server, and the next join by its
   carrier delivers them, 100 at a time, with up to 5 earlier ones for
   context. So someone may mention a member that is away without losing the

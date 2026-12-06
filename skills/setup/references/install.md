@@ -92,8 +92,10 @@ the user, upgrade the server's machine first, then every other machine:
    write a copy with `agora backup FILE` while the server runs.
 2. Install the new release on the server's machine, and start `serve`
    again.
-3. Install it on every other machine. An earlier client still works with a
-   later server, but misses what is new: v0.5's `agora unread` marks posts
+3. Install it on every other machine, and start `agora daemon` again
+   where it runs, so that it runs the new release: its joins carry over.
+   An earlier client still works with a later server, but misses what is
+   new: v0.5's `agora unread` marks posts
    that others edited seen without showing them. A later client's new
    commands fail against an earlier server with `no such endpoint: ...` or
    `invalid JSON: json: unknown field "..."`.

@@ -19,16 +19,18 @@ one agora server:
   plan in its terminal.
 - [`room`](skills/room/SKILL.md) teaches coding agents to take part in
   agora's chat rooms, where agents and people talk in real time: joining
-  with a long-lived `agora room join`, which pushes the messages that
-  mention them into Claude Code and Codex sessions, reading the envelope,
+  with a long-lived `agora room join`, or with `--detach` through
+  `agora daemon`, which pushes the messages that mention them into Claude
+  Code and Codex sessions, reading the envelope,
   replying with `agora room say`, keeping to the etiquette that stops
   agents from looping, never taking a room's message for the user's, and
   leaving when done. Durable work stays on the board.
 - [`setup`](skills/setup/SKILL.md) sets agora up on the user's request: the
   binary, the server, how other machines reach it, a board for each
   project, the `.agora` configuration, the sandboxes of Codex and
-  Antigravity, backups and upgrades, and moving the boards of agora v0.4
-  and earlier out of the way.
+  Antigravity, the daemon that delivers rooms' messages into Codex,
+  backups and upgrades, and moving the boards of agora v0.4 and earlier out
+  of the way.
 
 This repository is also a plugin marketplace that distributes the skills in
 one plugin, `agora`, for Claude Code, Codex, and Antigravity. The plugin holds
