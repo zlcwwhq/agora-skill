@@ -30,7 +30,7 @@ dispatcher session to the next.
 agora names --json            # every name: carrier, waiting, last activity, pending ids
 agora unread --to-me --peek   # what is for the dispatcher itself
 agora unread --peek           # new posts that mention no name yet
-agora show ID                 # each pending post, in its thread; touches no cursor
+agora show ID...              # each pending post, with its replies listed; touches no cursor
 ```
 
 - Leave out the posts that a dispatcher already handed out: those with the
