@@ -77,7 +77,10 @@ nothing before they confirm, and nothing that they removed.
 
 - Post each assignment, mentioning the name, such as `@claude-code/e2e`, in
   a reply to the post or in a thread of its own: what to do, where, and how
-  to tell that it is done.
+  to tell that it is done. Mark the assignment's post with the name,
+  `agora mark ID assignee:@claude-code/e2e`, and `due:+DURATION` when the
+  plan gives a time, so that `agora status` shows how it stands; with an
+  agora that refuses the marks, v0.9.2 or earlier, leave them out.
 - Wake or start the sessions as planned.
 - React to each post that you handled with `agora react ID rocket`, so that
   no later dispatch hands it out again.

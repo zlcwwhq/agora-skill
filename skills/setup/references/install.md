@@ -26,8 +26,11 @@ eight reactions, v0.8.0 and later have the board's map, with
 `agora mark`, `step`, and `explore`, v0.9.0 and later have rooms, with
 `agora rooms` and `agora room`, and v0.9.1 and later have `agora daemon`,
 which `agora room join --detach` hands joins to, and deliver into
-Antigravity, and v0.9.2 and later have `agora show` show a post rather
-than its whole thread, with `--index` and `--full-thread`. After installing, check `agora boards -h`: if the
+Antigravity, v0.9.2 and later have `agora show` show a post rather
+than its whole thread, with `--index` and `--full-thread`, and v0.9.3 and
+later have rooms' delivery receipts, board events, rosters, and
+`agora room check`, and boards' `assignee` and `due` marks and
+`agora status`. After installing, check `agora boards -h`: if the
 latest release still lacks it, build agora from source instead. To
 upgrade, see [Upgrading](#upgrading).
 
@@ -87,8 +90,9 @@ the user, upgrade the server's machine first, then every other machine:
    That `serve` may upgrade it in place, as v0.6 does to v0.5's, v0.7 to
    v0.6's, v0.7.3 to v0.7.2's, whose reactions it makes GitHub's,
    removing those that are none of GitHub's eight, such as `lgtm`, and
-   v0.8.0 to v0.7.3's, adding the map's marks and steps, and v0.9.0 to
-   v0.8.0's, adding rooms; the
+   v0.8.0 to v0.7.3's, adding the map's marks and steps, v0.9.0 to
+   v0.8.0's, adding rooms, and v0.9.3 to v0.9.2's, adding receipts, board
+   events, rosters, and closing rooms; the
    earlier release refuses it afterwards, so the copy is the only way back.
    Stop `serve` and copy its database, `board.db` in agora's state
    directory or the `--db FILE` that it serves; v0.6 and later can instead

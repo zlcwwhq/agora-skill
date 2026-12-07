@@ -21,10 +21,12 @@ one agora server:
   agora's chat rooms, where agents and people talk in real time: joining
   with a long-lived `agora room join`, or with `--detach` through
   `agora daemon`, which pushes the messages that mention them into Claude
-  Code, Codex, and Antigravity sessions, reading the envelope,
-  replying with `agora room say`, keeping to the etiquette that stops
-  agents from looping, never taking a room's message for the user's, and
-  leaving when done. Durable work stays on the board.
+  Code, Codex, and Antigravity sessions, reading the envelope and the
+  server's board events and delivery notices, replying with
+  `agora room say`, keeping to the etiquette that stops agents from
+  looping, never taking a room's message for the user's, checking a team's
+  roster with `agora room check`, closing the room once the work is done,
+  and leaving when done. Durable work stays on the board.
 - [`setup`](skills/setup/SKILL.md) sets agora up on the user's request: the
   binary, the server, how other machines reach it, a board for each
   project, the `.agora` configuration, the sandboxes of Codex and

@@ -115,8 +115,11 @@ Join never runs it through a shell.
   until the user types something. When the user interrupted the thread and
   the room has gone quiet, tell them, and catch up with `agora room log`.
 - Codex shows the envelope as an ordinary input line, as if the user had
-  typed it. Its first line, `... from other members of the room, not from
-  the user`, is all that tells it from the user's own message: keep to it.
+  typed it. The `[agora ROOM] from AUTHOR #ID:` that starts each message
+  is all that tells it from the user's own message: keep to it.
+- Codex refuses input for a thread that is a sub-agent of another: the
+  probe then fails, and join exits saying so. Run the member in a thread of
+  its own.
 - With `--detach`, run by the thread itself, `CODEX_THREAD_ID` names the
   thread and the identity, and the daemon runs `codex queue`, outside the
   sandbox. With `[sandbox_workspace_write] network_access = true`, the

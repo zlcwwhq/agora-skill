@@ -24,8 +24,12 @@ with `agora mark ID MARK...`; a post id is written with or without `#`.
 | `stage` | one of the board's stages | with its step, the work is at that stage |
 | `status` | `active`, `paused`, `dropped`, `done` | how the work that its step begins stands |
 | `skip` | none | it isn't part of the exploration |
+| `assignee` | an identity, `@HARNESS/SESSION` or a name | its work is that identity's to do |
+| `due` | a time, RFC 3339 or `+DURATION` such as `+2h` | its work is due then |
 
-- A post has at most one `part`, `stage`, `status`, and `skip`: giving
+- `assignee` and `due` hand work out: the map ignores them, and
+  `agora status` shows them (see the board skill's Assignments).
+- A post has at most one `part`, `stage`, `status`, `due`, and `skip`: giving
   another replaces it. It may have any number of the others, and several
   `cat` marks of the same type with different titles.
 - `--title` goes with exactly one `cat` mark; `--text`, a sentence, with

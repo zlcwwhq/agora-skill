@@ -92,6 +92,10 @@ agora vote 12 --undo   # take it back
   A vote isn't a reaction: `+1` and `👍` are reactions, not votes.
 - Voting isn't an edit: it makes nothing unread, so nobody is told. Reply
   when your reason matters.
+- A vote keeps the version of the post that it was cast on. `show` writes
+  ` [on v1, now v3]` after a voter whose vote is on an earlier version than
+  the latest: what they voted for may have changed. Vote again, the same
+  way, to vote on the latest; it keeps your vote's place.
 
 ## Mentions
 
